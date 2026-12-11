@@ -15,7 +15,7 @@ class ThemeMiddleware
      * @param  \Closure                 $next
      * @return mixed
      */
-    public function handle(Request $request, Closure $next, string $theme, string $parentTheme = null)
+    public function handle(Request $request, Closure $next, string $theme, ?string $parentTheme = null)
     {
         Theme::set($theme, $parentTheme);
 

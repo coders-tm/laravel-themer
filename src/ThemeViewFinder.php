@@ -26,7 +26,7 @@ class ThemeViewFinder extends FileViewFinder
         return app('view')->getFinder();
     }
 
-    public function setActiveTheme(string $theme, string $parentTheme = null): void
+    public function setActiveTheme(string $theme, ?string $parentTheme = null): void
     {
         if ($theme) {
             $this->clearThemes();
@@ -48,7 +48,7 @@ class ThemeViewFinder extends FileViewFinder
         $this->hints = $hints;
     }
 
-    public function getThemePath(string $theme, string $path = null): string
+    public function getThemePath(string $theme, ?string $path = null): string
     {
         if (! config('theme.base_path')) {
             throw new ThemeBasePathNotDefined();
@@ -59,7 +59,7 @@ class ThemeViewFinder extends FileViewFinder
         );
     }
 
-    public function getThemeViewPath(string $theme = null): string
+    public function getThemeViewPath(?string $theme = null): string
     {
         $theme = $theme ?? $this->getActiveTheme();
 
